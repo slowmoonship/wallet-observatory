@@ -1,0 +1,37 @@
+{
+  "attribution_version": "bitget-bsc-router-event-v1",
+  "coverage_end": "2026-12-08T13:00:00Z",
+  "coverage_start": "2026-12-07T18:00:00Z",
+  "covered_chains": [
+    56
+  ],
+  "covered_wallets": [
+    "bitget_wallet"
+  ],
+  "dataset_version": "edd3a60798d0bb0ef5feae7cd0fdfc43f4650c68a16655a9ebbfe096f6c33887",
+  "enabled_attribution_rules": [
+    "bitget_bsc_aggregator_v2_event"
+  ],
+  "failed_sources": [],
+  "finality_blocks": 1200,
+  "generated_at": "2026-12-08T13:46:30Z",
+  "log_horizon_block": 137998817,
+  "methodology_version": "0.1.0",
+  "project_version": "0.1.0",
+  "quality_status": "pass",
+  "record_counts": {
+    "complete_hours": 19,
+    "events": 6654,
+    "router_transactions": 6648,
+    "sample_audits_passed": 10,
+    "transaction_senders": 2361
+  },
+  "schema_version": "1.0.0",
+  "source_code_commit": "44856d7fd6adc7d9934b5692a844592836516d9e-dirty",
+  "source_data_as_of": "2026-12-08T13:00:00Z",
+  "successful_sources": [
+    "bsc-rpc.publicnode.com",
+    "bsc.publicnode.com"
+  ],
+  "window_type": "finalized_utc_hour"
+}

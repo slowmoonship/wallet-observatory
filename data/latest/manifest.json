@@ -14,8 +14,8 @@
   ],
   "failed_sources": [],
   "finality_blocks": 1200,
-  "generated_at": "2026-12-08T13:44:48Z",
-  "log_horizon_block": 137998588,
+  "generated_at": "2026-12-08T13:46:30Z",
+  "log_horizon_block": 137998817,
   "methodology_version": "0.1.0",
   "project_version": "0.1.0",
   "quality_status": "pass",
@@ -27,7 +27,7 @@
     "transaction_senders": 2361
   },
   "schema_version": "1.0.0",
-  "source_code_commit": "aaff117cd423f0e33678bcb44a3ae924a8757cd8-dirty",
+  "source_code_commit": "44856d7fd6adc7d9934b5692a844592836516d9e-dirty",
   "source_data_as_of": "2026-12-08T13:00:00Z",
   "successful_sources": [
     "bsc-rpc.publicnode.com",
