@@ -3,7 +3,7 @@
   "coverage_end": "2026-12-08T13:00:00Z",
   "coverage_start": "2026-12-07T18:00:00Z",
   "display_name": "Bitget Wallet",
-  "generated_at": "2026-12-08T13:36:31Z",
+  "generated_at": "2026-12-08T13:44:48Z",
   "last_complete_hour": {
     "date": "2026-12-08T12",
     "event_count": 645,
@@ -15,8 +15,8 @@
     "transaction_change_vs_previous_complete_hour": 0.3522012578616352,
     "transaction_senders": 334
   },
-  "last_successful_collection_at": "2026-12-08T13:36:31Z",
-  "log_horizon_block": 137998442,
+  "last_successful_collection_at": "2026-12-08T13:44:48Z",
+  "log_horizon_block": 137998588,
   "metric_kind": "attributed_router_transactions",
   "project_version": "0.1.0",
   "schema_version": "1.0.0",
