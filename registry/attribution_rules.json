@@ -1,0 +1,39 @@
+[
+  {
+    "rule_id": "bitget_bsc_aggregator_v2_event",
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "contract_address": "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973",
+    "event_topic0": "0x89a885b6900024aaed2c0845aad74f2204445bf00ac135917c70f57540e557b3",
+    "description": "Count a BNB Chain transaction once when the Bitget Wallet DEX aggregator v2 contract emits topic 0x89a885b6…57b3. The transaction sender is the transaction from-address, not an indexed event field.",
+    "confidence_level": "high",
+    "enabled_for_metrics": true,
+    "scan": true,
+    "valid_from": null,
+    "valid_to": null,
+    "limitations": "The event identifies aggregator activity. It is not a fully decoded swap with token amounts and USD value. Topic3 matched the transaction sender in some direct calls and did not match it when another contract invoked the aggregator. One reviewed transaction had no recognized AMM swap log.",
+    "source_urls": [
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql",
+      "https://dune.com/bitgetwallet/bitget-wallet-x",
+      "https://bscscan.com/address/0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973"
+    ]
+  },
+  {
+    "rule_id": "bitget_bsc_aggregator_v1_event",
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "contract_address": "0xe17162b840cb9a8f6d9920e5832d58f6461cace8",
+    "event_topic0": "0x89a885b6900024aaed2c0845aad74f2204445bf00ac135917c70f57540e557b3",
+    "description": "Scan the version-1 aggregator for the same event. Counts are reported separately and are not part of headline metrics in V0.1.",
+    "confidence_level": "medium",
+    "enabled_for_metrics": false,
+    "scan": true,
+    "valid_from": null,
+    "valid_to": null,
+    "limitations": "Identity comes from Spellbook. V0.1 had not sampled an in-window BNB Chain transaction for this address when the rule was frozen, so it cannot support a headline metric.",
+    "source_urls": [
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql",
+      "https://dune.com/bitgetwallet/bitget-wallet-x"
+    ]
+  }
+]

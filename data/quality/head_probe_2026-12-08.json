@@ -1,0 +1,27 @@
+{
+  "probed_at": "2026-12-08T12:36:00Z",
+  "chain_id": 56,
+  "contract": "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973",
+  "note": "Twelve recent head transactions read before the historical backfill. These receipts were not all inside a finished UTC day, so they document event semantics and are not the publication audit.",
+  "summary": {
+    "sampled": 12,
+    "status_success": 12,
+    "direct_calls_selector_0xd984396a": 6,
+    "topic3_equals_tx_from": 8,
+    "recognized_amm_swap_log_present": 11
+  },
+  "transactions": [
+    {"tx_hash": "0x9941047dac83abb4ae2e7ef3eefc0a9f9c579ea54b0f17906fd287fb7c57a505", "status": "0x1", "direct_router_call": true, "selector": "0xd984396a", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 1},
+    {"tx_hash": "0x24e7938b1dbdcd3863fa5a0e42c971aec0bc54d7a7bf85ee5bf19098b19798d9", "status": "0x1", "direct_router_call": false, "selector": "0x3e9714c1", "topic3_equals_tx_from": false, "recognized_amm_swap_logs": 0},
+    {"tx_hash": "0x4bf3c3af85f4fbc6f33789b3e0c3f0447c1d81a4a59e98c3db11e09b797cab3b", "status": "0x1", "direct_router_call": true, "selector": "0xd984396a", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 2},
+    {"tx_hash": "0x6dbcaa81d2e5ed3d35645c5e1ab0a1fc90e51fe4c84b82db2ec00cc0cd636707", "status": "0x1", "direct_router_call": true, "selector": "0xd984396a", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 1},
+    {"tx_hash": "0x121822a5b6c35a208debb04ba8a499b48295ed422c654ed9032cc922d0cddf0b", "status": "0x1", "direct_router_call": false, "selector": "0x1794958f", "topic3_equals_tx_from": false, "recognized_amm_swap_logs": 3},
+    {"tx_hash": "0x757f8769fd80e95a91f9fd63a2b7008ac1326e9f185f598030bf2f170e985a82", "status": "0x1", "direct_router_call": true, "selector": "0xd984396a", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 1},
+    {"tx_hash": "0xc119bcc77c08200a39d5059d905d97d21de7c51bedac9387741b64ff81518a3b", "status": "0x1", "direct_router_call": true, "selector": "0xd984396a", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 1},
+    {"tx_hash": "0x359180e28a4212dfed7dba49499db39324bf9acc0faa044271e4f682900495c9", "status": "0x1", "direct_router_call": false, "selector": "0x9265bb9d", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 1},
+    {"tx_hash": "0xd73a48652af50dc5395ba7f9b289938a52802e0dc9d595e2e574214ca152eaf4", "status": "0x1", "direct_router_call": true, "selector": "0xd984396a", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 3},
+    {"tx_hash": "0x21dde1e0469860b3e1e46638445dae6f24a6f528d43d14bc1f6531eb3686d688", "status": "0x1", "direct_router_call": false, "selector": "0x9265bb9d", "topic3_equals_tx_from": true, "recognized_amm_swap_logs": 3},
+    {"tx_hash": "0x53a3ddb25df993f91a0b45b331436aef161bb42968ea5708cb864bd1482252a3", "status": "0x1", "direct_router_call": false, "selector": "0x9265bb9d", "topic3_equals_tx_from": false, "recognized_amm_swap_logs": 1},
+    {"tx_hash": "0x94aa79079725216803662e891fbdb950379988591aa141aea49627ca5dc246e8", "status": "0x1", "direct_router_call": false, "selector": "0x9265bb9d", "topic3_equals_tx_from": false, "recognized_amm_swap_logs": 2}
+  ]
+}

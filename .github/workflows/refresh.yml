@@ -1,0 +1,82 @@
+name: refresh-and-deploy
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: wallet-observatory-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: python -m unittest discover -s tests -v
+      - name: Collect and publish snapshot
+        run: python scripts/update.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Commit data snapshot
+        run: |
+          git config user.name "slowmoonship"
+          git config user.email "252328075+slowmoonship@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "data: refresh BNB Chain router activity snapshot"
+            git push
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify production site
+        run: |
+          URL="https://slowmoonship.github.io/wallet-observatory/"
+          for attempt in $(seq 1 30); do
+            code=$(curl -sS -o /tmp/page.html -w "%{http_code}" "$URL" || true)
+            data=$(curl -sS -o /tmp/overview.json -w "%{http_code}" "${URL}data/overview.json" || true)
+            if [ "$code" = "200" ] && [ "$data" = "200" ] && grep -q "Wallet Observatory" /tmp/page.html && grep -q "bitget_wallet" /tmp/overview.json; then
+              echo "production page ok"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "production page not ready"
+          exit 1

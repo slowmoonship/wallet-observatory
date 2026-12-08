@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+node_modules/
+site/data/
+data/tmp/
+data/staging/
+data/latest.next/
+data/latest.prev/
+.cache/
+*.log
+.DS_Store

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001319">
+  <title>Wallet Observatory</title>
+  <meta name="description" content="Independent on-chain measurement of Bitget Wallet router activity. Not affiliated with Bitget Wallet.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      var lang = localStorage.getItem("wallet-observatory-lang");
+      if (lang !== "zh") lang = "en";
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    })();
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap top">
+      <div class="brand">
+        <h1>Wallet Observatory</h1>
+        <p><span class="by">slowmoonship</span> · <span data-lang="en">Independent On-chain Wallet Intelligence</span><span data-lang="zh">独立链上钱包研究</span></p>
+      </div>
+      <nav class="jump" aria-label="Sections">
+        <a href="#overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span></a>
+        <a href="#activity"><span data-lang="en">Activity</span><span data-lang="zh">活动</span></a>
+        <a href="#contracts"><span data-lang="en">Contracts</span><span data-lang="zh">合约</span></a>
+        <a href="#health"><span data-lang="en">Health</span><span data-lang="zh">数据状态</span></a>
+        <a href="methodology.html"><span data-lang="en">Method</span><span data-lang="zh">方法</span></a>
+      </nav>
+      <div class="tools">
+        <span class="version">V0.1.0</span>
+        <a class="btn" href="https://github.com/slowmoonship/wallet-observatory">GitHub</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-zh" aria-pressed="false">中文</button>
+        </div>
+        <span class="status" id="status"><i></i><span id="status-label">—</span></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="data-error" class="error hidden"></p>
+    <section id="overview">
+      <p class="kicker">Bitget Wallet</p>
+      <div class="section-head">
+        <div>
+          <h2><span data-lang="en">Attributed router activity</span><span data-lang="zh">已归因路由活动</span></h2>
+          <p id="coverage">—</p>
+        </div>
+      </div>
+      <div class="metrics" id="metrics"></div>
+    </section>
+
+    <section id="activity">
+      <div class="section-head">
+        <div>
+          <h2><span data-lang="en">Activity over time</span><span data-lang="zh">活动趋势</span></h2>
+          <p><span data-lang="en">Complete UTC hours inside the verified log window. The open hour is excluded.</span><span data-lang="zh">仅包含已验证日志窗口内的完整 UTC 小时。未结束的小时不计入。</span></p>
+        </div>
+        <div class="ranges" id="ranges" role="group"></div>
+      </div>
+      <div class="panel">
+        <div id="chart" role="img" aria-label="Router activity chart"></div>
+        <p class="chart-note" id="chart-note"></p>
+      </div>
+      <div class="panel daily-wrap table-wrap" style="margin-top:10px">
+        <table id="daily-table"></table>
+      </div>
+    </section>
+
+    <section id="growth" class="hidden">
+      <h2><span data-lang="en">Recent change</span><span data-lang="zh">近期变化</span></h2>
+      <p class="note" id="growth-copy"></p>
+    </section>
+
+    <section id="competition">
+      <h2><span data-lang="en">Wallet comparison</span><span data-lang="zh">钱包对照</span></h2>
+      <p class="callout" id="competition-copy"></p>
+    </section>
+
+    <section id="chains">
+      <div class="split">
+        <div class="panel">
+          <h2><span data-lang="en">Chain coverage</span><span data-lang="zh">公链覆盖</span></h2>
+          <div id="chain-copy" class="note"></div>
+        </div>
+        <div class="panel" id="contracts">
+          <h2><span data-lang="en">Contract activity</span><span data-lang="zh">合约活动</span></h2>
+          <div class="table-wrap"><table id="contract-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="health">
+      <h2><span data-lang="en">Data health</span><span data-lang="zh">数据健康</span></h2>
+      <div class="panel">
+        <div class="health-grid" id="health-grid"></div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </section>
+
+    <section class="method" id="method">
+      <h2><span data-lang="en">Methodology</span><span data-lang="zh">方法论</span></h2>
+      <p><span data-lang="en">Headline figures count successful BNB Chain transactions that emitted the measured Bitget Wallet aggregator event. They are attributed router transactions, not decoded USD swap volume and not wallet user counts.</span><span data-lang="zh">核心数字统计的是在 BNB Chain 上发出所测量 Bitget Wallet 聚合器事件的成功交易。这是已归因路由交易，不是解码后的美元兑换额，也不是钱包用户数。</span></p>
+      <p><a href="methodology.html"><span data-lang="en">Read the method, definitions, and limits</span><span data-lang="zh">查看方法、定义与局限</span></a></p>
+      <div class="downloads" id="downloads"></div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">Wallet Observatory · slowmoonship · V0.1.0</p>
+      <p data-lang="en">Wallet Observatory is an independent, open-source research project by slowmoonship. It is not affiliated with, endorsed by, or operated by Bitget Wallet or any other wallet provider.</p>
+      <p data-lang="zh">Wallet Observatory 是由 slowmoonship 独立维护的开源研究项目，与 Bitget Wallet 及其他钱包服务提供商不存在官方隶属、授权或背书关系。</p>
+    </div>
+  </footer>
+  <script src="vendor/echarts.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

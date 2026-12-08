@@ -1,0 +1,40 @@
+{
+  "complete_hour_count": 19,
+  "coverage_end": "2026-12-08T13:00:00Z",
+  "coverage_start": "2026-12-07T18:00:00Z",
+  "display_name": "Bitget Wallet",
+  "generated_at": "2026-12-08T13:36:31Z",
+  "last_complete_hour": {
+    "date": "2026-12-08T12",
+    "event_count": 645,
+    "hour": "2026-12-08T12",
+    "period_end": "2026-12-08T13:00:00Z",
+    "period_start": "2026-12-08T12:00:00Z",
+    "router_transactions": 645,
+    "sender_change_vs_previous_complete_hour": 0.19285714285714287,
+    "transaction_change_vs_previous_complete_hour": 0.3522012578616352,
+    "transaction_senders": 334
+  },
+  "last_successful_collection_at": "2026-12-08T13:36:31Z",
+  "log_horizon_block": 137998442,
+  "metric_kind": "attributed_router_transactions",
+  "project_version": "0.1.0",
+  "schema_version": "1.0.0",
+  "source_data_as_of": "2026-12-08T13:00:00Z",
+  "tracked_chains": 1,
+  "tracked_services": [
+    "bitget_wallet"
+  ],
+  "usd_volume_published": false,
+  "verified_contracts": 1,
+  "verified_window": {
+    "complete_hours": 19,
+    "end": "2026-12-08T13:00:00Z",
+    "event_count": 6654,
+    "router_transactions": 6648,
+    "start": "2026-12-07T18:00:00Z",
+    "transaction_senders": 2361
+  },
+  "wallet_id": "bitget_wallet",
+  "window_type": "finalized_utc_hour"
+}

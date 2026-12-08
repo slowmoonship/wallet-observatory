@@ -1,0 +1,13 @@
+[
+  {
+    "chain_id": 56,
+    "chain_name": "BNB Chain",
+    "short_name": "bsc",
+    "native_symbol": "BNB",
+    "explorer_address_url": "https://bscscan.com/address/{address}",
+    "explorer_tx_url": "https://bscscan.com/tx/{tx}",
+    "finality_blocks": 1200,
+    "observed_block_time_seconds": 0.451,
+    "status": "measured"
+  }
+]

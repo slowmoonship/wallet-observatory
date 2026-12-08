@@ -1,0 +1,13 @@
+{
+  "deployment_block": null,
+  "finalized_block": 138154380,
+  "head_block": 138155580,
+  "head_time": "2026-12-08T13:34:34Z",
+  "last_successful_collection_at": "2026-12-08T13:36:31Z",
+  "log_horizon_block": 137998442,
+  "published_hours": 19,
+  "rpc_hosts": [
+    "bsc-rpc.publicnode.com",
+    "bsc.publicnode.com"
+  ]
+}

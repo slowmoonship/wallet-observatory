@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001319">
+  <title>Methodology · Wallet Observatory</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      var lang = localStorage.getItem("wallet-observatory-lang");
+      if (lang !== "zh") lang = "en";
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    })();
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap top">
+      <div class="brand">
+        <h1><a href="./" style="color:inherit;text-decoration:none">Wallet Observatory</a></h1>
+        <p><span class="by">slowmoonship</span> · V0.1.0</p>
+      </div>
+      <div class="tools">
+        <a class="btn" href="https://github.com/slowmoonship/wallet-observatory">GitHub</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap method">
+    <section data-lang="en">
+      <h2>Method</h2>
+      <p>V0.1 measures one service: Bitget Wallet’s DEX aggregator on BNB Chain. An attributed router transaction is a successful transaction in which <span class="addr">0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973</span> emits event topic <span class="addr">0x89a885b6900024aaed2c0845aad74f2204445bf00ac135917c70f57540e557b3</span>. Transaction counts use <span class="addr">chain_id + transaction_hash</span>. Event counts use <span class="addr">chain_id + transaction_hash + log_index</span>.</p>
+      <p>The transaction sender is the transaction <span class="addr">from</span> address. It is not treated as a unique wallet user. The indexed topic3 field sometimes matches that sender and sometimes does not, so topic3 is not the published sender.</p>
+      <h3>Time window</h3>
+      <p>Every published point is a complete UTC hour. The hour must sit entirely inside the public node's retained log window, and the chain head must be at least 1,200 blocks past the end of the hour. At the observed BNB Chain block time of about 0.45 seconds, that wait is about nine minutes. The open hour is excluded. Public endpoints return an empty log array outside their short history; those ranges are not stored as zero. This release does not claim a full UTC day or a 7-day history.</p>
+      <h3>What the number is not</h3>
+      <ul>
+        <li>It is not decoded USD swap volume. Token amounts and historical prices are not applied.</li>
+        <li>It is not a count of Bitget Wallet installs, holders, or end users.</li>
+        <li>It is not every call to every historical BitKeep or Bitget contract. Version 1 is scanned and reported separately. Legacy BKSwap and other candidate routers are not in the headline.</li>
+        <li>It is not a market share. No second wallet service is measured with this method.</li>
+      </ul>
+      <h3>Evidence</h3>
+      <p>The contract has bytecode on BNB Chain. Dune Spellbook commit <span class="addr">0bade2a</span> and the Bitget Wallet X Dune dashboard identify the address. Explorers label it “Bitget: DEX Aggregator”. Before release, 12 recent transactions were read directly: all were successful, six were direct calls with selector <span class="addr">0xd984396a</span>, and 11 of 12 also contained a recognized AMM swap log. One did not. The metric therefore stays “router transactions”.</p>
+      <p>Each refresh re-checks at least 10 transactions inside the published window. The first publication audit, on the 12:00 UTC hour of 2026-12-08, found ten successful receipts with the aggregator event. Several of those receipts did not contain the Uniswap V2 or V3 swap topics recognized here, which is another reason the metric is not called a swap. A failed check does not replace the last good snapshot.</p>
+      <h3>Sources and schedule</h3>
+      <p>Counts come from BNB Chain JSON-RPC log and transaction reads. DefiLlama was not used: its terms prohibit republication. Spellbook is an attribution reference, not a data feed. GitHub Actions refreshes the site at 00:17, 06:17, 12:17, and 18:17 UTC, and can be started manually. The schedule can lag. The site is not real time.</p>
+      <p>A collection under 18 hours old is current. From 18 to 36 hours it is delayed. After 36 hours it is expired. Those ages use the last successful collection time, not the end of the last complete hour.</p>
+      <h3>Reproduce</h3>
+      <p>Aggregate files are linked from the homepage. The repository stores the deduplicated sender sets required to recompute unique senders across hours. Raw logs are not published.</p>
+    </section>
+    <section data-lang="zh">
+      <h2>方法</h2>
+      <p>V0.1 只测量一项服务：BNB Chain 上的 Bitget Wallet DEX 聚合器。一笔已归因路由交易，是合约 <span class="addr">0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973</span> 发出事件主题 <span class="addr">0x89a885b6900024aaed2c0845aad74f2204445bf00ac135917c70f57540e557b3</span> 的成功交易。交易笔数按 <span class="addr">chain_id + transaction_hash</span> 去重。事件数按 <span class="addr">chain_id + transaction_hash + log_index</span> 去重。</p>
+      <p>交易发起地址是交易的 <span class="addr">from</span>。它不是钱包终端用户数。事件的 topic3 有时等于该地址，有时不等于，因此 topic3 不作为公布的发起地址。</p>
+      <h3>时间窗口</h3>
+      <p>公布的每个点都是完整的 UTC 小时。该小时必须完全落在公共节点仍保留的日志窗口内，并且链头至少越过该小时结束区块 1,200 个块。按目前观测到的约 0.45 秒出块，这段确认大约是九分钟。未结束的小时不计入。公共节点在短历史之外会返回空日志数组，这些区间不会被记成零。本版本不声称覆盖完整 UTC 日或 7 日历史。</p>
+      <h3>这些数字不是什么</h3>
+      <ul>
+        <li>不是解码后的美元兑换额。没有使用代币数量和历史价格。</li>
+        <li>不是 Bitget Wallet 的安装量、持有人数或终端用户数。</li>
+        <li>不是所有历史 BitKeep 或 Bitget 合约调用。版本 1 会扫描并单独展示。旧版 BKSwap 及其他候选路由不进入核心指标。</li>
+        <li>不是市场份额。没有第二项钱包服务使用同一方法测量。</li>
+      </ul>
+      <h3>证据</h3>
+      <p>该合约在 BNB Chain 上有字节码。Dune Spellbook 提交 <span class="addr">0bade2a</span> 与 Bitget Wallet X 的 Dune 面板指向这个地址。区块浏览器将其标为 “Bitget: DEX Aggregator”。发布前直接核对了 12 笔近期交易：全部成功，其中 6 笔是选择器 <span class="addr">0xd984396a</span> 的直接调用，12 笔里有 11 笔同时带有可识别的 AMM 兑换日志，有 1 笔没有。因此指标名称保持为“路由交易”。</p>
+      <p>每次刷新都会复查已发布窗口内的至少 10 笔交易。首次发布抽查的是 2026-12-08 12:00 UTC 这一小时中的 10 笔成功回执，它们都带有聚合器事件。其中多笔没有本项目识别的 Uniswap V2 或 V3 兑换主题，因此指标不称为兑换。检查失败时，不会覆盖上一份合格快照。</p>
+      <h3>来源与频率</h3>
+      <p>数字来自 BNB Chain JSON-RPC 的日志和交易读取。未使用 DefiLlama，因其条款不允许再发布。Spellbook 只作为归因参考，不是数据接口。GitHub Actions 在 UTC 00:17、06:17、12:17、18:17 刷新，也可以手动运行。调度可能延迟。本站不是实时数据。</p>
+      <p>距离最近一次成功采集不超过 18 小时为正常，18 至 36 小时为更新延迟，超过 36 小时为数据过期。判断依据是采集时间，不是最近一个完整小时的结束时间。</p>
+      <h3>复现</h3>
+      <p>首页提供聚合文件下载。仓库保留计算跨小时去重发起地址所需的地址集合。原始日志不公开。</p>
+    </section>
+    <p><a href="./"><span data-lang="en">Back to the data</span><span data-lang="zh">返回数据</span></a></p>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p data-lang="en">Wallet Observatory is an independent, open-source research project by slowmoonship. It is not affiliated with, endorsed by, or operated by Bitget Wallet or any other wallet provider.</p>
+      <p data-lang="zh">Wallet Observatory 是由 slowmoonship 独立维护的开源研究项目，与 Bitget Wallet 及其他钱包服务提供商不存在官方隶属、授权或背书关系。</p>
+    </div>
+  </footer>
+  <script>
+    function setLang(lang) {
+      lang = lang === "zh" ? "zh" : "en";
+      localStorage.setItem("wallet-observatory-lang", lang);
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+      document.getElementById("lang-zh").setAttribute("aria-pressed", String(lang === "zh"));
+    }
+    document.getElementById("lang-en").addEventListener("click", function () { setLang("en"); });
+    document.getElementById("lang-zh").addEventListener("click", function () { setLang("zh"); });
+    setLang(document.documentElement.dataset.lang || "en");
+  </script>
+</body>
+</html>

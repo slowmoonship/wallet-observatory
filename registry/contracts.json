@@ -1,0 +1,108 @@
+[
+  {
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "chain_name": "BNB Chain",
+    "contract_address": "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973",
+    "contract_name": "Bitget Wallet DEX Aggregator",
+    "contract_type": "dex_aggregator",
+    "contract_version": "2",
+    "deployment_block": null,
+    "valid_from": null,
+    "valid_to": null,
+    "attribution_method": "aggregator_event",
+    "event_topics": ["0x89a885b6900024aaed2c0845aad74f2204445bf00ac135917c70f57540e557b3"],
+    "source_urls": [
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql",
+      "https://dune.com/bitgetwallet/bitget-wallet-x",
+      "https://bscscan.com/address/0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973"
+    ],
+    "evidence_description": "Public bytecode is present on BNB Chain. The Bitget Wallet X Dune dashboard and Dune Spellbook commit 0bade2a identify this address as a Bitget Wallet DEX aggregator. Explorers label it Bitget: DEX Aggregator. Direct calls sampled on 2026-12-08 used selector 0xd984396a and emitted topic 0x89a885b6…57b3 in successful transactions that also contained AMM swap logs.",
+    "confidence_level": "high",
+    "verification_status": "code_present_samples_reviewed",
+    "last_verified_at": "2026-12-08T12:36:00Z"
+  },
+  {
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "chain_name": "BNB Chain",
+    "contract_address": "0xe17162b840cb9a8f6d9920e5832d58f6461cace8",
+    "contract_name": "Bitget Wallet DEX Aggregator",
+    "contract_type": "dex_aggregator",
+    "contract_version": "1",
+    "deployment_block": null,
+    "valid_from": null,
+    "valid_to": null,
+    "attribution_method": "aggregator_event",
+    "event_topics": ["0x89a885b6900024aaed2c0845aad74f2204445bf00ac135917c70f57540e557b3"],
+    "source_urls": [
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql",
+      "https://dune.com/bitgetwallet/bitget-wallet-x"
+    ],
+    "evidence_description": "Spellbook maps this address to aggregator version 1 and the same event topic. Bytecode is present on BNB Chain. An 8,000-block probe on 2026-12-08 found no matching logs. The address is scanned so a zero can be distinguished from a missing collection, and it is excluded from headline metrics until an in-window transaction is sampled.",
+    "confidence_level": "medium",
+    "verification_status": "code_present_no_events_in_initial_probe",
+    "last_verified_at": "2026-12-08T12:36:00Z"
+  },
+  {
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "chain_name": "BNB Chain",
+    "contract_address": "0x6752b178e2ed13bcee6951cef907b44c95c5d630",
+    "contract_name": null,
+    "contract_type": "dex_aggregator_candidate",
+    "contract_version": null,
+    "deployment_block": null,
+    "valid_from": null,
+    "valid_to": null,
+    "attribution_method": "tx_to_candidate",
+    "event_topics": [],
+    "source_urls": [
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql"
+    ],
+    "evidence_description": "Spellbook includes this address as a possible transaction target. Bytecode is present on BNB Chain. It did not emit the measured aggregator event in an 8,000-block probe. No swap semantics were verified, so it is not scanned and not included in metrics.",
+    "confidence_level": "low",
+    "verification_status": "code_present_not_measured",
+    "last_verified_at": "2026-12-08T12:36:00Z"
+  },
+  {
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "chain_name": "BNB Chain",
+    "contract_address": "0x704de6944de10b69a5357b9cb976dbe89d6ea414",
+    "contract_name": null,
+    "contract_type": "dex_aggregator_candidate",
+    "contract_version": null,
+    "deployment_block": null,
+    "valid_from": null,
+    "valid_to": null,
+    "attribution_method": "tx_to_candidate",
+    "event_topics": [],
+    "source_urls": [
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql"
+    ],
+    "evidence_description": "Spellbook lists this address as a possible transaction target on EVM. eth_getCode on BNB Chain returned empty bytecode on 2026-12-08, so it is not a BNB Chain contract in this release.",
+    "confidence_level": "low",
+    "verification_status": "no_code_on_chain",
+    "last_verified_at": "2026-12-08T12:36:00Z"
+  },
+  {
+    "wallet_id": "bitget_wallet",
+    "chain_id": 56,
+    "chain_name": "BNB Chain",
+    "contract_address": "0xd1ca1f4dbb645710f5d5a9917aa984a47524f49a",
+    "contract_name": "BKSwapRouter",
+    "contract_type": "legacy_swap_router",
+    "contract_version": "bkswap-v2",
+    "deployment_block": null,
+    "valid_from": null,
+    "valid_to": null,
+    "attribution_method": "not_measured",
+    "event_topics": [],
+    "source_urls": ["https://github.com/bitgetwallet/bkswapv2"],
+    "evidence_description": "BitKeep Swap v2 repository deploys BKSwapRouter at this address. It belongs to the historical BitKeep swap stack and is outside the V0.1 Bitget Wallet X aggregator measurement.",
+    "confidence_level": "low",
+    "verification_status": "out_of_scope",
+    "last_verified_at": null
+  }
+]

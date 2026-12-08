@@ -1,0 +1,17 @@
+[
+  {
+    "wallet_id": "bitget_wallet",
+    "display_name": "Bitget Wallet",
+    "historical_names": ["BitKeep"],
+    "official_website": "https://web3.bitget.com/",
+    "supported_chain_ids": [56],
+    "service_types": ["dex_aggregator"],
+    "source_urls": [
+      "https://web3.bitget.com/",
+      "https://dune.com/bitgetwallet/bitget-wallet-x",
+      "https://github.com/duneanalytics/spellbook/blob/0bade2a32cce12c6abe59230a09c1648ce1c280b/dbt_subprojects/dex/macros/models/_project/bitget_dex_aggregator_trades.sql"
+    ],
+    "status": "measured",
+    "notes": "supported_chain_ids lists chains measured by this registry, not the product's full network list. Legacy BitKeep BKSwap activity is not included."
+  }
+]
