@@ -1,11 +1,11 @@
 {
   "deployment_block": null,
-  "finalized_block": 138155927,
-  "head_block": 138157127,
-  "head_time": "2026-12-08T13:46:10Z",
-  "last_successful_collection_at": "2026-12-08T13:46:30Z",
-  "log_horizon_block": 137998817,
-  "published_hours": 19,
+  "finalized_block": 138546031,
+  "head_block": 138547231,
+  "head_time": "2026-12-10T14:33:57Z",
+  "last_successful_collection_at": "2026-12-10T14:35:01Z",
+  "log_horizon_block": 138499077,
+  "published_hours": 24,
   "rpc_hosts": [
     "bsc-rpc.publicnode.com",
     "bsc.publicnode.com"

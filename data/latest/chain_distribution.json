@@ -3,15 +3,15 @@
     {
       "chain_id": 56,
       "chain_name": "BNB Chain",
-      "coverage_end": "2026-12-08T13:00:00Z",
+      "coverage_end": "2026-12-10T14:00:00Z",
       "coverage_start": "2026-12-07T18:00:00Z",
-      "event_count": 6654,
+      "event_count": 9239,
       "monitored_contracts": 2,
       "note": "Only BNB Chain is measured in V0.1, and only inside the public RPC log horizon. A one-chain share is not shown.",
-      "router_transactions": 6648,
+      "router_transactions": 9232,
       "share_of_tracked_chains": null,
       "status": "measured",
-      "transaction_senders": 2361,
+      "transaction_senders": 3133,
       "verified_contracts": 1
     }
   ],

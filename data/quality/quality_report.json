@@ -1,7 +1,7 @@
 {
   "checks": [
     {
-      "detail": "19 hour files",
+      "detail": "24 hour files",
       "id": "has_hours",
       "passed": true
     },
@@ -581,6 +581,156 @@
       "passed": true
     },
     {
+      "detail": "2026-12-10T09 sender list",
+      "id": "senders_unique_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T09 sender count",
+      "id": "sender_count_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T09 senders 262 txs 455",
+      "id": "sender_lte_tx_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T09 events",
+      "id": "events_gte_tx_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T09 block span",
+      "id": "blocks_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T09 address None",
+      "id": "addresses_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 sender list",
+      "id": "senders_unique_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 sender count",
+      "id": "sender_count_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 senders 284 txs 447",
+      "id": "sender_lte_tx_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 events",
+      "id": "events_gte_tx_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 block span",
+      "id": "blocks_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 address None",
+      "id": "addresses_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 sender list",
+      "id": "senders_unique_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 sender count",
+      "id": "sender_count_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 senders 304 txs 540",
+      "id": "sender_lte_tx_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 events",
+      "id": "events_gte_tx_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 block span",
+      "id": "blocks_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 address None",
+      "id": "addresses_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 sender list",
+      "id": "senders_unique_2026-12-10T12",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 sender count",
+      "id": "sender_count_2026-12-10T12",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 senders 261 txs 484",
+      "id": "sender_lte_tx_2026-12-10T12",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 events",
+      "id": "events_gte_tx_2026-12-10T12",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 block span",
+      "id": "blocks_2026-12-10T12",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 address None",
+      "id": "addresses_2026-12-10T12",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T13 sender list",
+      "id": "senders_unique_2026-12-10T13",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T13 sender count",
+      "id": "sender_count_2026-12-10T13",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T13 senders 367 txs 658",
+      "id": "sender_lte_tx_2026-12-10T13",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T13 events",
+      "id": "events_gte_tx_2026-12-10T13",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T13 block span",
+      "id": "blocks_2026-12-10T13",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T13 address None",
+      "id": "addresses_2026-12-10T13",
+      "passed": true
+    },
+    {
       "detail": "2026-12-07T18 -> 2026-12-07T19",
       "id": "block_continuity_2026-12-07T18",
       "passed": true
@@ -671,6 +821,26 @@
       "passed": true
     },
     {
+      "detail": "2026-12-10T09 -> 2026-12-10T10",
+      "id": "block_continuity_2026-12-10T09",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T10 -> 2026-12-10T11",
+      "id": "block_continuity_2026-12-10T10",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T11 -> 2026-12-10T12",
+      "id": "block_continuity_2026-12-10T11",
+      "passed": true
+    },
+    {
+      "detail": "2026-12-10T12 -> 2026-12-10T13",
+      "id": "block_continuity_2026-12-10T12",
+      "passed": true
+    },
+    {
       "detail": "complete points have counts",
       "id": "series_complete_values",
       "passed": true
@@ -691,7 +861,7 @@
       "passed": true
     },
     {
-      "detail": "2026-12-07T18:00:00Z .. 2026-12-08T13:00:00Z",
+      "detail": "2026-12-07T18:00:00Z .. 2026-12-10T14:00:00Z",
       "id": "coverage_order",
       "passed": true
     },
