@@ -1,26 +1,26 @@
 {
-  "complete_hour_count": 24,
-  "coverage_end": "2026-12-10T14:00:00Z",
+  "complete_hour_count": 63,
+  "coverage_end": "2026-12-12T05:00:00Z",
   "coverage_start": "2026-12-07T18:00:00Z",
   "display_name": "Bitget Wallet",
-  "generated_at": "2026-12-10T14:35:01Z",
+  "generated_at": "2026-12-12T06:00:27Z",
   "last_complete_hour": {
-    "date": "2026-12-10T13",
-    "event_count": 658,
-    "hour": "2026-12-10T13",
-    "period_end": "2026-12-10T14:00:00Z",
-    "period_start": "2026-12-10T13:00:00Z",
-    "router_transactions": 658,
-    "sender_change_vs_previous_complete_hour": 0.4061302681992337,
-    "transaction_change_vs_previous_complete_hour": 0.359504132231405,
-    "transaction_senders": 367
+    "date": "2026-12-12T04",
+    "event_count": 426,
+    "hour": "2026-12-12T04",
+    "period_end": "2026-12-12T05:00:00Z",
+    "period_start": "2026-12-12T04:00:00Z",
+    "router_transactions": 426,
+    "sender_change_vs_previous_complete_hour": 0.058091286307053944,
+    "transaction_change_vs_previous_complete_hour": 0.02158273381294964,
+    "transaction_senders": 255
   },
-  "last_successful_collection_at": "2026-12-10T14:35:01Z",
-  "log_horizon_block": 138499077,
+  "last_successful_collection_at": "2026-12-12T06:00:27Z",
+  "log_horizon_block": 138540684,
   "metric_kind": "attributed_router_transactions",
   "project_version": "0.1.0",
   "schema_version": "1.0.0",
-  "source_data_as_of": "2026-12-10T14:00:00Z",
+  "source_data_as_of": "2026-12-12T05:00:00Z",
   "tracked_chains": 1,
   "tracked_services": [
     "bitget_wallet"
@@ -28,12 +28,12 @@
   "usd_volume_published": false,
   "verified_contracts": 1,
   "verified_window": {
-    "complete_hours": 24,
-    "end": "2026-12-10T14:00:00Z",
-    "event_count": 9239,
-    "router_transactions": 9232,
+    "complete_hours": 63,
+    "end": "2026-12-12T05:00:00Z",
+    "event_count": 25945,
+    "router_transactions": 25918,
     "start": "2026-12-07T18:00:00Z",
-    "transaction_senders": 3133
+    "transaction_senders": 6957
   },
   "wallet_id": "bitget_wallet",
   "window_type": "finalized_utc_hour"
