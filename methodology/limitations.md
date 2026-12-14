@@ -9,5 +9,4 @@
 - Public BSC `eth_getLogs` endpoints keep only a short recent window. Past that window they often return an empty array instead of an error. V0.1 does not treat that empty array as zero activity. The published history is the complete UTC hours that still fall inside a canary-checked window, so it is shorter than 7 days.
 - A failed run keeps the previous snapshot and does not move the last successful collection time.
 - Reorg protection is a 1,200-block delay. The newest complete hour is scanned again on each run. An older hour can be rebuilt with `--recollect YYYY-MM-DDTHH`.
-- The 6-hour GitHub Actions schedule can start late. The site does not claim to be real time.
-- Collection age, not the age of the last complete day, decides current / delayed / expired. A healthy snapshot can still end at the previous midnight.
+- While the project was active, GitHub Actions collected on a 6-hour schedule. That schedule is discontinued. The site no longer treats an old collection time as a failure.

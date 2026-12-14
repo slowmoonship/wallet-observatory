@@ -89,6 +89,13 @@ nav.jump a:hover { color: var(--cyan); }
 .status.current { color: var(--up); }
 .status.delayed { color: var(--warn); }
 .status.expired { color: var(--down); }
+.status.archived { color: var(--muted); }
+.status.archived i { background: var(--cyan-2); }
+.archive { margin-top: 16px; background: var(--card); box-shadow: inset 2px 0 0 var(--cyan), var(--shadow); border-radius: 6px; padding: 12px 14px; }
+.archive p { margin: 0 0 6px; }
+.archive p:last-child { margin: 0; }
+.archive-kicker { color: var(--cyan); font-weight: 650; }
+.archive-meta { color: var(--muted); font-size: 13px; }
 
 main { padding-bottom: 48px; }
 section { margin-top: 22px; }

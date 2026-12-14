@@ -1,6 +1,10 @@
 # AGENTS.md
 
-Wallet Observatory measures public on-chain wallet trading services and publishes a static site. V0.1 measures Bitget Wallet router activity on BNB Chain.
+本项目已经正式归档。
+
+未经项目所有者重新明确授权，任何 AI Agent 不得恢复数据采集、重新启用 GitHub Actions、继续开发新版本或解除仓库归档状态。
+
+Wallet Observatory is archived. It measured public on-chain wallet trading services and published a static site. V0.1 measured Bitget Wallet router activity on BNB Chain. Do not collect new chain data.
 
 ## Do not break
 
@@ -38,7 +42,7 @@ Serve the site locally from `site/` after a successful publish. `site/data/` mus
 
 ## Deploy
 
-GitHub Actions workflow `refresh-and-deploy` tests, collects, uploads Pages, and commits `data/` when it changed. Schedule: `17 */6 * * *`. A failed quality check must fail the job.
+The former workflow `refresh-and-deploy` collected on `17 */6 * * *` and deployed Pages. That schedule is removed and the workflow is disabled. Do not enable it. A one-time static publish may copy `data/latest` into `site/data` without calling `scripts/update.py`.
 
 ## Current V0.1 scope
 

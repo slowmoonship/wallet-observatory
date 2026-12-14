@@ -1,5 +1,14 @@
 # Changelog
 
+## Archived — 2026-12-14
+
+- Automated data collection stopped. The last successful collection remains 2026-12-14 08:04:45 UTC.
+- Day-to-day maintenance and further development stopped.
+- The last quality-checked snapshot is preserved: 95 complete UTC hours, 2026-12-07 18:00 UTC through 2026-12-14 07:00 UTC, 38,990 router transactions, 9,590 transaction senders.
+- The website is a historical snapshot. It no longer describes itself as live or on a six-hour refresh.
+- Source, methodology, and the v0.1.0 release remain.
+- The GitHub repository is archived after the final static deploy.
+
 ## 0.1.0
 
 - Public site for Wallet Observatory.

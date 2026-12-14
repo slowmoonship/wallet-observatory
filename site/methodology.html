@@ -49,9 +49,9 @@
       <h3>Evidence</h3>
       <p>The contract has bytecode on BNB Chain. Dune Spellbook commit <span class="addr">0bade2a</span> and the Bitget Wallet X Dune dashboard identify the address. Explorers label it “Bitget: DEX Aggregator”. Before release, 12 recent transactions were read directly: all were successful, six were direct calls with selector <span class="addr">0xd984396a</span>, and 11 of 12 also contained a recognized AMM swap log. One did not. The metric therefore stays “router transactions”.</p>
       <p>Each refresh re-checks at least 10 transactions inside the published window. The first publication audit, on the 12:00 UTC hour of 2026-12-08, found ten successful receipts with the aggregator event. Several of those receipts did not contain the Uniswap V2 or V3 swap topics recognized here, which is another reason the metric is not called a swap. A failed check does not replace the last good snapshot.</p>
-      <h3>Sources and schedule</h3>
-      <p>Counts come from BNB Chain JSON-RPC log and transaction reads. DefiLlama was not used: its terms prohibit republication. Spellbook is an attribution reference, not a data feed. GitHub Actions refreshes the site at 00:17, 06:17, 12:17, and 18:17 UTC, and can be started manually. The schedule can lag. The site is not real time.</p>
-      <p>A collection under 18 hours old is current. From 18 to 36 hours it is delayed. After 36 hours it is expired. Those ages use the last successful collection time, not the end of the last complete hour.</p>
+      <h3>Sources and former schedule</h3>
+      <p>Counts come from BNB Chain JSON-RPC log and transaction reads. DefiLlama was not used: its terms prohibit republication. Spellbook is an attribution reference, not a data feed. While the project was active, GitHub Actions refreshed the site at 00:17, 06:17, 12:17, and 18:17 UTC. That schedule has been discontinued. The site is a historical snapshot, not a live feed.</p>
+      <p>Freshness labels that compared the collection time with the current clock are no longer shown. Stopping collection is not a data failure.</p>
       <h3>Reproduce</h3>
       <p>Aggregate files are linked from the homepage. The repository stores the deduplicated sender sets required to recompute unique senders across hours. Raw logs are not published.</p>
     </section>
@@ -70,10 +70,10 @@
       </ul>
       <h3>证据</h3>
       <p>该合约在 BNB Chain 上有字节码。Dune Spellbook 提交 <span class="addr">0bade2a</span> 与 Bitget Wallet X 的 Dune 面板指向这个地址。区块浏览器将其标为 “Bitget: DEX Aggregator”。发布前直接核对了 12 笔近期交易：全部成功，其中 6 笔是选择器 <span class="addr">0xd984396a</span> 的直接调用，12 笔里有 11 笔同时带有可识别的 AMM 兑换日志，有 1 笔没有。因此指标名称保持为“路由交易”。</p>
-      <p>每次刷新都会复查已发布窗口内的至少 10 笔交易。首次发布抽查的是 2026-12-08 12:00 UTC 这一小时中的 10 笔成功回执，它们都带有聚合器事件。其中多笔没有本项目识别的 Uniswap V2 或 V3 兑换主题，因此指标不称为兑换。检查失败时，不会覆盖上一份合格快照。</p>
-      <h3>来源与频率</h3>
-      <p>数字来自 BNB Chain JSON-RPC 的日志和交易读取。未使用 DefiLlama，因其条款不允许再发布。Spellbook 只作为归因参考，不是数据接口。GitHub Actions 在 UTC 00:17、06:17、12:17、18:17 刷新，也可以手动运行。调度可能延迟。本站不是实时数据。</p>
-      <p>距离最近一次成功采集不超过 18 小时为正常，18 至 36 小时为更新延迟，超过 36 小时为数据过期。判断依据是采集时间，不是最近一个完整小时的结束时间。</p>
+      <p>项目运行期间，每次刷新都会复查已发布窗口内的至少 10 笔交易。首次发布抽查的是 2026-12-08 12:00 UTC 这一小时中的 10 笔成功回执，它们都带有聚合器事件。其中多笔没有本项目识别的 Uniswap V2 或 V3 兑换主题，因此指标不称为兑换。检查失败时，不会覆盖上一份合格快照。</p>
+      <h3>来源与原更新方式</h3>
+      <p>数字来自 BNB Chain JSON-RPC 的日志和交易读取。未使用 DefiLlama，因其条款不允许再发布。Spellbook 只作为归因参考，不是数据接口。项目运行期间，GitHub Actions 曾在 UTC 00:17、06:17、12:17、18:17 刷新。该调度已经停止。本站是历史快照，不是实时数据。</p>
+      <p>页面不再根据采集时间显示过期或延迟。停止采集不是数据故障。</p>
       <h3>复现</h3>
       <p>首页提供聚合文件下载。仓库保留计算跨小时去重发起地址所需的地址集合。原始日志不公开。</p>
     </section>

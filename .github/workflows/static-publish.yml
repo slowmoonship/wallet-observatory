@@ -1,0 +1,78 @@
+name: static-publish
+
+# One static publish of the already validated snapshot. No chain calls.
+# Disable this workflow after the archive deploy succeeds.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: wallet-observatory-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Copy the preserved snapshot
+        run: |
+          rm -rf site/data
+          mkdir -p site/data
+          cp data/latest/*.json data/latest/*.csv site/data/
+          python - << 'PY'
+          import json
+          overview = json.load(open("site/data/overview.json"))
+          window = overview["verified_window"]
+          assert overview["coverage_end"] == "2026-12-14T07:00:00Z"
+          assert overview["last_successful_collection_at"] == "2026-12-14T08:04:45Z"
+          assert window["router_transactions"] == 38990
+          assert window["transaction_senders"] == 9590
+          assert window["complete_hours"] == 95
+          PY
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the archived site
+        run: |
+          URL="https://slowmoonship.github.io/wallet-observatory/"
+          for attempt in $(seq 1 30); do
+            code=$(curl -sS -o /tmp/page.html -w "%{http_code}" "$URL" || true)
+            data=$(curl -sS -o /tmp/overview.json -w "%{http_code}" "${URL}data/overview.json" || true)
+            if [ "$code" = "200" ] && [ "$data" = "200" ] \
+              && grep -q "Archived — Historical Research Snapshot" /tmp/page.html \
+              && grep -q "项目已归档" /tmp/page.html \
+              && grep -q "38990" /tmp/overview.json \
+              && ! grep -q "Updating every 6 hours" /tmp/page.html; then
+              echo "archived page ok"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "archived page not ready"
+          exit 1

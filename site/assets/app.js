@@ -1,7 +1,8 @@
 (function () {
   const TEXT = {
     en: {
-      status: { current: "Current", delayed: "Update delayed", expired: "Data expired", loading: "Loading" },
+      status: { archived: "Archived" },
+      archiveMeta: "Status: Archived. Data through {through}. Archived 2026-12-14.",
       coverage: "BNB Chain · {start} to {end} UTC · collection {collected}",
       cards: {
         windowTx: "Verified window · router transactions",
@@ -59,7 +60,8 @@
       downloads: "Downloads"
     },
     zh: {
-      status: { current: "正常", delayed: "更新延迟", expired: "数据过期", loading: "加载中" },
+      status: { archived: "已归档" },
+      archiveMeta: "状态：已归档。数据截止 {through}。封存日期 2026-12-14。",
       coverage: "BNB Chain · {start} 至 {end} UTC · 采集于 {collected}",
       cards: {
         windowTx: "已验证窗口 · 路由交易",
@@ -150,14 +152,6 @@
   function axisHour(label) {
     if (!label || label.length < 13) return label || "";
     return label.slice(5, 10) + " " + label.slice(11, 13) + ":00";
-  }
-  function staleness(iso) {
-    const then = Date.parse(iso || "");
-    if (!then) return "expired";
-    const hours = (Date.now() - then) / 36e5;
-    if (hours <= 18) return "current";
-    if (hours <= 36) return "delayed";
-    return "expired";
   }
   function short(address) {
     if (!address || address.length < 12) return address || "—";
@@ -436,10 +430,11 @@
     const copy = t();
     const health = state.data["data_health.json"];
     const overview = state.data["overview.json"];
-    const level = staleness(health.last_successful_collection_at);
     const status = document.getElementById("status");
-    status.className = "status " + level;
-    document.getElementById("status-label").textContent = copy.status[level];
+    status.className = "status archived";
+    document.getElementById("status-label").textContent = copy.status.archived;
+    const meta = document.getElementById("archive-meta");
+    if (meta) meta.textContent = fill(copy.archiveMeta, { through: when(overview.source_data_as_of) });
     const grid = document.getElementById("health-grid");
     const rows = [
       [copy.health.collected, when(health.last_successful_collection_at)],

@@ -1,5 +1,11 @@
 # Roadmap
 
+Roadmap discontinued. No further releases are planned.
+
+路线图已终止，暂无后续版本计划。
+
+The notes below are the historical plan. None of V0.2, V0.3, V0.4, or V1.0 was built.
+
 V0.1 is the BNB Chain router-activity release. Later versions are not part of that release.
 
 ## V0.2
