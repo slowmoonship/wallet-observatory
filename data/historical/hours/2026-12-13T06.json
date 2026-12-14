@@ -1,0 +1,42 @@
+{
+  "chain_id": 56,
+  "collected_at": "2026-12-14T08:01:42Z",
+  "contracts": {
+    "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973": {
+      "event_count": 582,
+      "included_in_metrics": true,
+      "router_transactions": 582
+    },
+    "0xe17162b840cb9a8f6d9920e5832d58f6461cace8": {
+      "event_count": 0,
+      "included_in_metrics": false,
+      "router_transactions": 0
+    }
+  },
+  "date": "2026-12-13T06",
+  "event_count": 582,
+  "from_block": 139054224,
+  "hour": "2026-12-13T06",
+  "period_end": "2026-12-13T07:00:00Z",
+  "period_start": "2026-12-13T06:00:00Z",
+  "router_transactions": 582,
+  "sample_transactions": [
+    "0x0008606c2df2d382cf7791feef7e6e3ed9c18f1a546951bc1ef0cf0b68a44574",
+    "0x1715dfd739e5c093d2ef04c17142be41bd1a5d238bdcee1708ff38d9bed1ee2c",
+    "0x2ee9f0eca69c520f830676e386787f972e86eb421652b1458edd6f723f5e4cdd",
+    "0x41eafd920bec83888aa402249e0e81d87a6d6bd9b37d479dda1875cb6b979e46",
+    "0x5b24cad62685e8932b42cd171986150a396066e85cd5b3e8ba9309ba2cae1b3a",
+    "0x78f901cb7f82901b628e8a6b9dcbb84ae06bb3d123fb06e4829b3d7e4e917637",
+    "0x8d5b6df407b5eb7a00f8f126cfe1eb4e1c230f37453c5aabf8456a36e1dccfe2",
+    "0xa5741d8f118a5b7fd4f9bd53baa9fd2b4d3f02ca82e7310a5137e2678c6b1261",
+    "0xbc28b2d25050d1edce235aa79ad4b21deef550dd803131bb9db4bea7091ea0e0",
+    "0xd7d4666dcf334b6af50c48d564282b99668bda6a08f1d134dfcc053ae72a2b53",
+    "0xedc3df2d6d8f22a00b6d6b47bbec1d7523fbb3a9a158826bffebcc89ed15674d",
+    "0xff64269a5136bd6bc9fd4b9d39824de120461817b0b51f83263fc19582601e0a"
+  ],
+  "schema_version": "1.0.0",
+  "status": "complete",
+  "to_block_exclusive": 139062222,
+  "transaction_senders": 334,
+  "wallet_id": "bitget_wallet"
+}
